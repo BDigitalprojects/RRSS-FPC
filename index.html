@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<!-- saved from url=(0267)file:///C:/Users/natym/AppData/Local/Packages/Claude_pzs8sxrjxfjjc/LocalCache/Roaming/Claude/local-agent-mode-sessions/59b52430-cef3-4949-bca7-cc7e9c2d8b69/4c97477d-5d16-4ec3-8e37-ef25758ebdb0/local_771bb4e9-fdf8-43ae-ace4-b0abc284fd62/outputs/Dashboard_RRSS_FPC.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard RRSS — FPC Business</title>
+<script src="./index_files/chart.umd.min.js.descarga"></script>
+<style>
+  :root {
+    --primary: #0D2B5E; --primary-light: #1A4A9E; --accent: #0B76E5;
+    --green: #00875A; --green-light: #E6F5F0;
+    --li-color: #0A66C2; --ig-color: #C13584; --fb-color: #1877F2;
+    --li-bg: #EEF5FC; --ig-bg: #FCF0F8; --fb-bg: #EEF3FE;
+    --surface: #F5F7FA; --border: #E0E8F0; --text: #0D1B2A; --text-muted: #6B7A90;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--surface); color: var(--text); font-size: 14px; }
+  .header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: white; padding: 20px 32px; display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 4px 12px rgba(13,43,94,0.25); position: relative; overflow: hidden;
+  }
+  .header::after { content:''; position:absolute; right:-40px; top:-40px; width:180px; height:180px; background:rgba(11,118,229,0.15); border-radius:50%; }
+  .header::before { content:''; position:absolute; right:60px; bottom:-60px; width:240px; height:240px; background:rgba(0,135,90,0.1); border-radius:50%; }
+  .header-left { z-index:1; }
+  .brand-tag { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.6); margin-bottom:4px; }
+  .header h1 { font-size:22px; font-weight:700; }
+  .header-subtitle { font-size:12px; color:rgba(255,255,255,0.65); margin-top:3px; }
+  .lema { font-size:11px; color:rgba(255,255,255,0.45); font-style:italic; margin-top:2px; }
+  .header-right { display:flex; align-items:center; gap:12px; z-index:1; }
+  .period-select { background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); color:white; padding:7px 14px; border-radius:8px; font-size:13px; cursor:pointer; outline:none; }
+  .period-select option { color:var(--text); background:white; }
+  .btn-print { background:var(--green); color:white; border:none; padding:8px 18px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; }
+  .btn-print:hover { opacity:0.85; }
+  .main { padding:24px 32px; max-width:1320px; margin:0 auto; }
+
+  .section-title { font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-muted); margin-bottom:14px; margin-top:28px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-bottom:28px; }
+  .kpi-card { background:white; border-radius:12px; padding:18px 16px; border:1px solid var(--border); box-shadow:0 2px 8px rgba(0,0,0,0.04); position:relative; overflow:hidden; }
+  .kpi-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--accent); }
+  .kpi-card.green::before { background:var(--green); }
+  .kpi-label { font-size:11px; color:var(--text-muted); font-weight:600; text-transform:uppercase; letter-spacing:0.8px; margin-bottom:8px; }
+  .kpi-value { font-size:28px; font-weight:800; color:var(--primary); line-height:1; }
+  .kpi-sub { font-size:11px; color:var(--text-muted); margin-top:5px; }
+  .platforms-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-bottom:28px; }
+  .platform-card { background:white; border-radius:14px; border:1px solid var(--border); box-shadow:0 2px 10px rgba(0,0,0,0.05); overflow:hidden; }
+  .platform-header { padding:14px 20px; display:flex; align-items:center; justify-content:space-between; }
+  .platform-header.li { background:var(--li-bg); border-bottom:2px solid var(--li-color); }
+  .platform-header.ig { background:var(--ig-bg); border-bottom:2px solid var(--ig-color); }
+  .platform-header.fb { background:var(--fb-bg); border-bottom:2px solid var(--fb-color); }
+  .platform-name { font-size:15px; font-weight:800; display:flex; align-items:center; gap:8px; }
+  .platform-name.li { color:var(--li-color); } .platform-name.ig { color:var(--ig-color); } .platform-name.fb { color:var(--fb-color); }
+  .platform-icon { width:28px; height:28px; border-radius:7px; display:flex; align-items:center; justify-content:center; color:white; font-size:14px; font-weight:900; }
+  .platform-icon.li { background:var(--li-color); }
+  .platform-icon.ig { background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+  .platform-icon.fb { background:var(--fb-color); }
+  .er-badge { font-size:11px; font-weight:700; padding:4px 10px; border-radius:20px; background:var(--surface); }
+  .er-badge.li { color:var(--li-color); border:1px solid var(--li-color); }
+  .er-badge.ig { color:var(--ig-color); border:1px solid var(--ig-color); }
+  .er-badge.fb { color:var(--fb-color); border:1px solid var(--fb-color); }
+  .platform-body { padding:16px 20px; }
+  .metric-row { display:flex; align-items:center; justify-content:space-between; padding:7px 0; border-bottom:1px solid #F0F4F8; gap:8px; }
+  .metric-row:last-child { border-bottom:none; }
+  .metric-label { font-size:12.5px; color:var(--text-muted); flex:1; }
+  .metric-input { width:90px; text-align:right; border:1px solid var(--border); border-radius:6px; padding:4px 8px; font-size:13px; font-weight:700; color:var(--text); background:var(--surface); outline:none; transition:border-color 0.2s; font-family:inherit; }
+  .metric-input:focus { border-color:var(--accent); background:white; box-shadow:0 0 0 3px rgba(11,118,229,0.1); }
+  .metric-calc { width:90px; text-align:right; font-size:13px; font-weight:700; color:var(--primary); padding:4px 8px; }
+  .metric-sep { font-size:10px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--accent); padding:10px 0 4px; border-bottom:1px solid var(--border); margin-bottom:4px; }
+  .chart-grid { display:grid; grid-template-columns:1.2fr 0.8fr; gap:20px; margin-bottom:28px; }
+  .chart-card { background:white; border-radius:14px; border:1px solid var(--border); box-shadow:0 2px 10px rgba(0,0,0,0.04); padding:20px; }
+  .chart-title { font-size:13px; font-weight:700; color:var(--primary); margin-bottom:16px; }
+  .chart-container { position:relative; height:220px; }
+  .notes-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:28px; }
+  .notes-card { background:white; border-radius:14px; border:1px solid var(--border); box-shadow:0 2px 10px rgba(0,0,0,0.04); padding:20px; }
+  .notes-title { font-size:13px; font-weight:700; color:var(--primary); margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+  .notes-icon { width:24px; height:24px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:13px; }
+  .notes-icon.insight { background:var(--green-light); } .notes-icon.action { background:#FFF3E0; }
+  .notes-textarea { width:100%; min-height:110px; border:1px solid var(--border); border-radius:8px; padding:10px 12px; font-size:13px; color:var(--text); background:var(--surface); resize:vertical; font-family:inherit; line-height:1.6; outline:none; }
+  .notes-textarea:focus { border-color:var(--accent); background:white; box-shadow:0 0 0 3px rgba(11,118,229,0.1); }
+  .benchmark-card { background:linear-gradient(135deg,var(--primary) 0%,#1A4A9E 100%); border-radius:14px; padding:20px 24px; color:white; margin-bottom:28px; }
+  .benchmark-title { font-size:13px; font-weight:700; color:rgba(255,255,255,0.7); text-transform:uppercase; letter-spacing:1px; margin-bottom:14px; }
+  .benchmark-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .benchmark-item { background:rgba(255,255,255,0.1); border-radius:10px; padding:14px; border:1px solid rgba(255,255,255,0.15); }
+  .bm-plat { font-size:12px; font-weight:700; color:rgba(255,255,255,0.7); margin-bottom:6px; }
+  .bm-text { font-size:13px; color:white; line-height:1.5; }
+  .bm-badge { display:inline-block; background:rgba(0,135,90,0.3); border:1px solid rgba(0,135,90,0.5); color:#7FFFD4; font-size:10px; font-weight:700; padding:2px 8px; border-radius:20px; margin-top:6px; }
+  .footer { text-align:center; padding:16px; font-size:11px; color:var(--text-muted); border-top:1px solid var(--border); margin-top:8px; }
+  @media print {
+    body { background:white; }
+    .btn-print, .period-select { display:none; }
+    .header, .benchmark-card { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .platform-card,.kpi-card,.chart-card,.notes-card,.benchmark-card { break-inside:avoid; box-shadow:none; }
+  }
+  @media (max-width:900px) {
+    .kpi-grid { grid-template-columns:repeat(3,1fr); }
+    .platforms-grid,.chart-grid,.notes-grid,.benchmark-grid { grid-template-columns:1fr; }
+    .main { padding:16px; }
+    .header { padding:16px; flex-direction:column; gap:12px; align-items:flex-start; }
+  }
+
+  /* EVOLUTION */
+  .evo-card { background:white; border-radius:14px; border:1px solid var(--border); box-shadow:0 2px 10px rgba(0,0,0,0.04); padding:20px; margin-bottom:28px; }
+  .evo-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; flex-wrap:wrap; gap:12px; }
+  .evo-title { font-size:14px; font-weight:700; color:var(--primary); }
+  .evo-subtitle { font-size:12px; color:var(--text-muted); margin-top:2px; }
+  .btn-save-month { background:var(--primary); color:white; border:none; padding:8px 18px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer; transition:opacity 0.2s; }
+  .btn-save-month:hover { opacity:0.85; }
+  .btn-save-month.saved { background:var(--green); }
+  .evo-grid { display:grid; grid-template-columns:1fr 1.6fr; gap:20px; align-items:start; }
+  .evo-table-wrap { overflow-x:auto; }
+  .evo-table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  .evo-table th { background:var(--surface); color:var(--text-muted); font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:0.8px; padding:8px 10px; text-align:left; border-bottom:2px solid var(--border); }
+  .evo-table th.li { color:var(--li-color); }
+  .evo-table th.ig { color:var(--ig-color); }
+  .evo-table th.fb { color:var(--fb-color); }
+  .evo-table td { padding:7px 10px; border-bottom:1px solid #F0F4F8; vertical-align:middle; }
+  .evo-table tr:last-child td { border-bottom:none; }
+  .evo-table tr.current-row td { background:#F0F7FF; font-weight:700; }
+  .evo-table .month-cell { font-weight:600; color:var(--primary); white-space:nowrap; }
+  .evo-table .num-cell { font-variant-numeric:tabular-nums; text-align:right; }
+  .evo-table .num-cell.li { color:var(--li-color); }
+  .evo-table .num-cell.ig { color:var(--ig-color); }
+  .evo-table .num-cell.fb { color:var(--fb-color); }
+  .evo-chart-container { position:relative; height:280px; }
+  .tag-current { display:inline-block; background:#E8F4FD; color:var(--accent); font-size:10px; font-weight:700; padding:2px 7px; border-radius:10px; margin-left:6px; vertical-align:middle; }
+  @media (max-width:900px) { .evo-grid { grid-template-columns:1fr; } }
+
+  /* BEST POSTS */
+  .posts-card { background:white; border-radius:14px; border:1px solid var(--border); box-shadow:0 2px 10px rgba(0,0,0,0.04); padding:20px; margin-bottom:28px; }
+  .posts-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; flex-wrap:wrap; gap:10px; }
+  .posts-title { font-size:14px; font-weight:700; color:var(--primary); }
+  .posts-subtitle { font-size:12px; color:var(--text-muted); margin-top:2px; }
+  .btn-add-post { background:var(--accent); color:white; border:none; padding:7px 16px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer; transition:opacity 0.2s; }
+  .btn-add-post:hover { opacity:0.85; }
+  .posts-platforms { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .post-platform-col { }
+  .post-platform-label { font-size:12px; font-weight:800; display:flex; align-items:center; gap:6px; padding-bottom:8px; border-bottom:2px solid var(--border); margin-bottom:10px; }
+  .post-platform-label.li { color:var(--li-color); border-color:var(--li-color); }
+  .post-platform-label.ig { color:var(--ig-color); border-color:var(--ig-color); }
+  .post-platform-label.fb { color:var(--fb-color); border-color:var(--fb-color); }
+  .post-icon-sm { width:20px; height:20px; border-radius:5px; display:flex; align-items:center; justify-content:center; color:white; font-size:11px; font-weight:900; flex-shrink:0; }
+  .post-icon-sm.li { background:var(--li-color); }
+  .post-icon-sm.ig { background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+  .post-icon-sm.fb { background:var(--fb-color); }
+  .post-item { background:var(--surface); border-radius:10px; padding:12px; margin-bottom:8px; border:1px solid var(--border); position:relative; }
+  .post-item:last-child { margin-bottom:0; }
+  .post-item-empty { text-align:center; color:var(--text-muted); font-size:12px; padding:14px 8px; }
+  .post-desc { font-size:12.5px; color:var(--text); line-height:1.45; margin-bottom:8px; font-weight:500; }
+  .post-stats { display:flex; gap:8px; flex-wrap:wrap; }
+  .post-stat { font-size:11px; font-weight:700; padding:2px 8px; border-radius:12px; }
+  .post-stat.reach { background:#E8F4FD; color:var(--accent); }
+  .post-stat.likes { background:#FFF0F5; color:var(--ig-color); }
+  .post-stat.comments { background:#F0F7FF; color:var(--li-color); }
+  .post-stat.saves { background:#E6F5F0; color:var(--green); }
+  .post-stat.type { background:var(--surface); color:var(--text-muted); border:1px solid var(--border); }
+  .post-delete { position:absolute; top:8px; right:8px; background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:14px; line-height:1; padding:2px 5px; border-radius:4px; }
+  .post-delete:hover { background:#FEE2E2; color:var(--red,#D32F2F); }
+  /* Modal */
+  .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:1000; align-items:center; justify-content:center; }
+  .modal-overlay.open { display:flex; }
+  .modal { background:white; border-radius:16px; padding:28px; width:480px; max-width:95vw; box-shadow:0 20px 60px rgba(0,0,0,0.2); }
+  .modal-title { font-size:16px; font-weight:700; color:var(--primary); margin-bottom:20px; }
+  .modal-field { margin-bottom:14px; }
+  .modal-label { font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:5px; display:block; text-transform:uppercase; letter-spacing:0.5px; }
+  .modal-input, .modal-select, .modal-textarea { width:100%; border:1px solid var(--border); border-radius:8px; padding:8px 12px; font-size:13px; font-family:inherit; color:var(--text); background:var(--surface); outline:none; transition:border-color 0.2s; }
+  .modal-input:focus, .modal-select:focus, .modal-textarea:focus { border-color:var(--accent); background:white; box-shadow:0 0 0 3px rgba(11,118,229,0.1); }
+  .modal-textarea { min-height:70px; resize:vertical; }
+  .modal-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .modal-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:20px; }
+  .btn-cancel { background:var(--surface); color:var(--text-muted); border:1px solid var(--border); padding:8px 18px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; }
+  .btn-cancel:hover { background:var(--border); }
+  .btn-confirm { background:var(--primary); color:white; border:none; padding:8px 20px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; }
+  .btn-confirm:hover { opacity:0.85; }
+  @media (max-width:900px) { .posts-platforms { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="brand-tag">FPC Business · Social Media</div>
+    <h1>Dashboard de Redes Sociales</h1>
+    <div class="header-subtitle">LinkedIn · Instagram · Facebook &nbsp;|&nbsp; Crecimiento orgánico</div>
+    <div class="lema">"Resultados extraordinarios a tu alcance"</div>
+  </div>
+  <div class="header-right">
+    <select class="period-select" id="periodoSelect" onchange="updatePeriodo()">
+      <option value="Mayo 2026">Mayo 2026</option>
+      <option value="Junio 2026">Junio 2026</option>
+      <option value="Julio 2026">Julio 2026</option>
+      <option value="Agosto 2026">Agosto 2026</option>
+      <option value="Septiembre 2026">Septiembre 2026</option>
+      <option value="Octubre 2026">Octubre 2026</option>
+      <option value="Noviembre 2026">Noviembre 2026</option>
+      <option value="Diciembre 2026">Diciembre 2026</option>
+    </select>
+    <button class="btn-print" onclick="window.print()">⬇ Exportar PDF</button>
+  </div>
+</div>
+
+<div class="main">
+  <div class="section-title">📊 Resumen General del Mes</div>
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-label">Total Seguidores</div><div class="kpi-value" id="kpi-seguidores">—</div><div class="kpi-sub">Suma de las 3 plataformas</div></div>
+    <div class="kpi-card"><div class="kpi-label">Alcance Total</div><div class="kpi-value" id="kpi-alcance">—</div><div class="kpi-sub">Personas únicas alcanzadas</div></div>
+    <div class="kpi-card"><div class="kpi-label">Impresiones Totales</div><div class="kpi-value" id="kpi-impresiones">—</div><div class="kpi-sub">Vistas acumuladas</div></div>
+    <div class="kpi-card green"><div class="kpi-label">Interacciones Totales</div><div class="kpi-value" id="kpi-interacciones">—</div><div class="kpi-sub">Likes + comentarios + shares</div></div>
+    <div class="kpi-card"><div class="kpi-label">Publicaciones</div><div class="kpi-value" id="kpi-posts">—</div><div class="kpi-sub">Total entre plataformas</div></div>
+  </div>
+
+  <div class="section-title">📋 Métricas por Plataforma — Ingresa tus datos</div>
+  <div class="platforms-grid">
+
+    <div class="platform-card">
+      <div class="platform-header li">
+        <div class="platform-name li"><div class="platform-icon li">in</div>LinkedIn</div>
+        <div class="er-badge li" id="er-li">ER: —%</div>
+      </div>
+      <div class="platform-body">
+        <div class="metric-sep">AUDIENCIA</div>
+        <div class="metric-row"><span class="metric-label">Seguidores totales</span><input class="metric-input" id="li-seguidores" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-row"><span class="metric-label">Seguidores nuevos</span><input class="metric-input" id="li-nuevos" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-row"><span class="metric-label">Visitas al perfil</span><input class="metric-input" id="li-visitas" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-sep">ALCANCE</div>
+        <div class="metric-row"><span class="metric-label">Impresiones</span><input class="metric-input" id="li-impresiones" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-row"><span class="metric-label">Alcance (personas únicas)</span><input class="metric-input" id="li-alcance" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-sep">INTERACCIONES</div>
+        <div class="metric-row"><span class="metric-label">Publicaciones realizadas</span><input class="metric-input" id="li-posts" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-row"><span class="metric-label">Reacciones (likes)</span><input class="metric-input" id="li-likes" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-row"><span class="metric-label">Comentarios</span><input class="metric-input" id="li-comentarios" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-row"><span class="metric-label">Compartidos</span><input class="metric-input" id="li-shares" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-row"><span class="metric-label">Clics en enlace</span><input class="metric-input" id="li-clics" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-sep">CALCULADO</div>
+        <div class="metric-row"><span class="metric-label" style="font-weight:700;color:var(--primary)">Tasa de Engagement</span><span class="metric-calc" id="calc-er-li">—</span></div>
+        <div class="metric-row"><span class="metric-label" style="font-weight:700;color:var(--primary)">Interacciones totales</span><span class="metric-calc" id="calc-int-li">—</span></div>
+      </div>
+    </div>
+
+    <div class="platform-card">
+      <div class="platform-header ig">
+        <div class="platform-name ig"><div class="platform-icon ig">IG</div>Instagram</div>
+        <div class="er-badge ig" id="er-ig">ER: —%</div>
+      </div>
+      <div class="platform-body">
+        <div class="metric-sep">AUDIENCIA</div>
+        <div class="metric-row"><span class="metric-label">Seguidores totales</span><input class="metric-input" id="ig-seguidores" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-row"><span class="metric-label">Seguidores nuevos</span><input class="metric-input" id="ig-nuevos" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-row"><span class="metric-label">Visitas al perfil</span><input class="metric-input" id="ig-visitas" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-sep">ALCANCE</div>
+        <div class="metric-row"><span class="metric-label">Cuentas alcanzadas</span><input class="metric-input" id="ig-alcance" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-row"><span class="metric-label">Impresiones</span><input class="metric-input" id="ig-impresiones" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-sep">INTERACCIONES</div>
+        <div class="metric-row"><span class="metric-label">Publicaciones realizadas</span><input class="metric-input" id="ig-posts" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-row"><span class="metric-label">Likes</span><input class="metric-input" id="ig-likes" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-row"><span class="metric-label">Comentarios</span><input class="metric-input" id="ig-comentarios" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-row"><span class="metric-label">Guardados</span><input class="metric-input" id="ig-guardados" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-row"><span class="metric-label">Compartidos / Reenvíos</span><input class="metric-input" id="ig-shares" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-sep">CALCULADO</div>
+        <div class="metric-row"><span class="metric-label" style="font-weight:700;color:var(--primary)">Tasa de Engagement</span><span class="metric-calc" id="calc-er-ig">—</span></div>
+        <div class="metric-row"><span class="metric-label" style="font-weight:700;color:var(--primary)">Interacciones totales</span><span class="metric-calc" id="calc-int-ig">—</span></div>
+      </div>
+    </div>
+
+    <div class="platform-card">
+      <div class="platform-header fb">
+        <div class="platform-name fb"><div class="platform-icon fb">f</div>Facebook</div>
+        <div class="er-badge fb" id="er-fb">ER: —%</div>
+      </div>
+      <div class="platform-body">
+        <div class="metric-sep">AUDIENCIA</div>
+        <div class="metric-row"><span class="metric-label">Seguidores / Me gusta</span><input class="metric-input" id="fb-seguidores" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-row"><span class="metric-label">Seguidores nuevos</span><input class="metric-input" id="fb-nuevos" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-row"><span class="metric-label">Visitas a la página</span><input class="metric-input" id="fb-visitas" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-sep">ALCANCE</div>
+        <div class="metric-row"><span class="metric-label">Alcance orgánico</span><input class="metric-input" id="fb-alcance" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-row"><span class="metric-label">Impresiones</span><input class="metric-input" id="fb-impresiones" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-sep">INTERACCIONES</div>
+        <div class="metric-row"><span class="metric-label">Publicaciones realizadas</span><input class="metric-input" id="fb-posts" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-row"><span class="metric-label">Reacciones</span><input class="metric-input" id="fb-likes" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-row"><span class="metric-label">Comentarios</span><input class="metric-input" id="fb-comentarios" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-row"><span class="metric-label">Compartidos</span><input class="metric-input" id="fb-shares" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-row"><span class="metric-label">Clics en publicación</span><input class="metric-input" id="fb-clics" type="number" min="0" placeholder="0" oninput="recalcAll()"></div>
+        <div class="metric-sep">CALCULADO</div>
+        <div class="metric-row"><span class="metric-label" style="font-weight:700;color:var(--primary)">Tasa de Engagement</span><span class="metric-calc" id="calc-er-fb">—</span></div>
+        <div class="metric-row"><span class="metric-label" style="font-weight:700;color:var(--primary)">Interacciones totales</span><span class="metric-calc" id="calc-int-fb">—</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-title">📈 Comparativa Visual</div>
+  <div class="chart-grid">
+    <div class="chart-card"><div class="chart-title">Métricas Clave por Plataforma</div><div class="chart-container"><canvas id="barChart"></canvas></div></div>
+    <div class="chart-card"><div class="chart-title">Distribución de Interacciones</div><div class="chart-container"><canvas id="doughnutChart"></canvas></div></div>
+  </div>
+
+
+  <div class="section-title">⭐ Mejores Publicaciones del Mes</div>
+  <div class="posts-card">
+    <div class="posts-header">
+      <div>
+        <div class="posts-title">Top Posts por Plataforma</div>
+        <div class="posts-subtitle">Registra las publicaciones con mejor desempeño para identificar patrones de contenido</div>
+      </div>
+      <button class="btn-add-post" onclick="openPostModal()">+ Agregar publicación</button>
+    </div>
+    <div class="posts-platforms">
+      <div class="post-platform-col">
+        <div class="post-platform-label li"><div class="post-icon-sm li">in</div>LinkedIn</div>
+        <div id="posts-li"><div class="post-item-empty">Sin publicaciones registradas</div></div>
+      </div>
+      <div class="post-platform-col">
+        <div class="post-platform-label ig"><div class="post-icon-sm ig">IG</div>Instagram</div>
+        <div id="posts-ig"><div class="post-item-empty">Sin publicaciones registradas</div></div>
+      </div>
+      <div class="post-platform-col">
+        <div class="post-platform-label fb"><div class="post-icon-sm fb">f</div>Facebook</div>
+        <div id="posts-fb"><div class="post-item-empty">Sin publicaciones registradas</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="postModal">
+    <div class="modal">
+      <div class="modal-title">📌 Agregar publicación destacada</div>
+      <div class="modal-field">
+        <label class="modal-label">Plataforma</label>
+        <select class="modal-select" id="m-platform">
+          <option value="li">LinkedIn</option>
+          <option value="ig">Instagram</option>
+          <option value="fb">Facebook</option>
+        </select>
+      </div>
+      <div class="modal-field">
+        <label class="modal-label">Descripción / Tema del post</label>
+        <textarea class="modal-textarea" id="m-desc" placeholder="Ej: Infografía sobre soluciones de tecnología bancaria para retail..."></textarea>
+      </div>
+      <div class="modal-field">
+        <label class="modal-label">Formato</label>
+        <select class="modal-select" id="m-type">
+          <option value="Imagen">Imagen</option>
+          <option value="Video">Video</option>
+          <option value="Carrusel">Carrusel</option>
+          <option value="Artículo">Artículo</option>
+          <option value="Story">Story</option>
+          <option value="Reel">Reel</option>
+          <option value="Texto">Texto</option>
+        </select>
+      </div>
+      <div class="modal-row">
+        <div class="modal-field">
+          <label class="modal-label">Alcance</label>
+          <input class="modal-input" id="m-reach" type="number" min="0" placeholder="0">
+        </div>
+        <div class="modal-field">
+          <label class="modal-label">Likes / Reacciones</label>
+          <input class="modal-input" id="m-likes" type="number" min="0" placeholder="0">
+        </div>
+      </div>
+      <div class="modal-row">
+        <div class="modal-field">
+          <label class="modal-label">Comentarios</label>
+          <input class="modal-input" id="m-comments" type="number" min="0" placeholder="0">
+        </div>
+        <div class="modal-field">
+          <label class="modal-label">Guardados / Compartidos</label>
+          <input class="modal-input" id="m-saves" type="number" min="0" placeholder="0">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closePostModal()">Cancelar</button>
+        <button class="btn-confirm" onclick="savePost()">Guardar post</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">📈 Evolución de Seguidores — Histórico Mensual</div>
+  <div class="evo-card">
+    <div class="evo-header">
+      <div>
+        <div class="evo-title">Crecimiento de Audiencia por Plataforma</div>
+        <div class="evo-subtitle">Guarda cada mes para ver la curva de crecimiento acumulada</div>
+      </div>
+      <button class="btn-save-month" id="btnSave" onclick="saveCurrentMonth()">💾 Guardar mes actual</button>
+    </div>
+    <div class="evo-grid">
+      <div class="evo-table-wrap">
+        <table class="evo-table">
+          <thead>
+            <tr>
+              <th>Mes</th>
+              <th class="li">LinkedIn</th>
+              <th class="ig">Instagram</th>
+              <th class="fb">Facebook</th>
+            </tr>
+          </thead>
+          <tbody id="evoTableBody">
+            <tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:16px;font-size:12px;">Guarda el primer mes para comenzar el historial →</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="evo-chart-container">
+        <canvas id="evoLineChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Dashboard RRSS · FPC Business · <span id="footer-periodo">Mayo 2026</span> · Crecimiento 100% Orgánico · Puerto Rico &amp; Caribe</div>
+</div>
+
+<script>
+let barChart, doughnutChart;
+function initCharts() {
+  const barCtx = document.getElementById('barChart').getContext('2d');
+  barChart = new Chart(barCtx, {
+    type: 'bar',
+    data: {
+      labels: ['Seguidores', 'Alcance', 'Impresiones', 'Interacciones'],
+      datasets: [
+        { label: 'LinkedIn', data: [0,0,0,0], backgroundColor: 'rgba(10,102,194,0.8)', borderColor: '#0A66C2', borderWidth: 1.5, borderRadius: 5 },
+        { label: 'Instagram', data: [0,0,0,0], backgroundColor: 'rgba(193,53,132,0.8)', borderColor: '#C13584', borderWidth: 1.5, borderRadius: 5 },
+        { label: 'Facebook', data: [0,0,0,0], backgroundColor: 'rgba(24,119,242,0.8)', borderColor: '#1877F2', borderWidth: 1.5, borderRadius: 5 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 11 }, boxWidth: 12, padding: 12 } },
+        tooltip: { callbacks: { label: ctx => ' ' + ctx.dataset.label + ': ' + ctx.parsed.y.toLocaleString() } }
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+        y: { grid: { color: '#F0F4F8' }, ticks: { font: { size: 11 }, callback: v => v >= 1000 ? (v/1000).toFixed(1)+'k' : v } }
+      }
+    }
+  });
+  const dCtx = document.getElementById('doughnutChart').getContext('2d');
+  doughnutChart = new Chart(dCtx, {
+    type: 'doughnut',
+    data: {
+      labels: ['LinkedIn', 'Instagram', 'Facebook'],
+      datasets: [{ data: [1,1,1], backgroundColor: ['rgba(10,102,194,0.85)','rgba(193,53,132,0.85)','rgba(24,119,242,0.85)'], borderColor: ['#0A66C2','#C13584','#1877F2'], borderWidth: 2, hoverOffset: 6 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '65%',
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 11 }, boxWidth: 12, padding: 14 } },
+        tooltip: { callbacks: { label: ctx => ' ' + ctx.label + ': ' + ctx.parsed.toLocaleString() + ' interacciones' } }
+      }
+    }
+  });
+}
+function val(id) { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? 0 : v; }
+function fmtN(n) { if (n===0) return '—'; if (n>=1000000) return (n/1000000).toFixed(1)+'M'; if (n>=1000) return (n/1000).toFixed(1)+'k'; return n.toLocaleString('es'); }
+function calcER(i, imp) { if (imp===0) return null; return ((i/imp)*100).toFixed(2); }
+function recalcAll() {
+  const liSeg=val('li-seguidores'), liImp=val('li-impresiones'), liAlc=val('li-alcance'), liPosts=val('li-posts');
+  const liInt=val('li-likes')+val('li-comentarios')+val('li-shares');
+  const liER=calcER(liInt,liImp);
+  document.getElementById('calc-int-li').textContent = liInt>0 ? liInt.toLocaleString('es') : '—';
+  document.getElementById('calc-er-li').textContent = liER!==null ? liER+'%' : '—';
+  document.getElementById('er-li').textContent = liER!==null ? 'ER: '+liER+'%' : 'ER: —%';
+
+  const igSeg=val('ig-seguidores'), igImp=val('ig-impresiones'), igAlc=val('ig-alcance'), igPosts=val('ig-posts');
+  const igInt=val('ig-likes')+val('ig-comentarios')+val('ig-guardados')+val('ig-shares');
+  const igER=calcER(igInt,igImp);
+  document.getElementById('calc-int-ig').textContent = igInt>0 ? igInt.toLocaleString('es') : '—';
+  document.getElementById('calc-er-ig').textContent = igER!==null ? igER+'%' : '—';
+  document.getElementById('er-ig').textContent = igER!==null ? 'ER: '+igER+'%' : 'ER: —%';
+
+  const fbSeg=val('fb-seguidores'), fbImp=val('fb-impresiones'), fbAlc=val('fb-alcance'), fbPosts=val('fb-posts');
+  const fbInt=val('fb-likes')+val('fb-comentarios')+val('fb-shares');
+  const fbER=calcER(fbInt,fbImp);
+  document.getElementById('calc-int-fb').textContent = fbInt>0 ? fbInt.toLocaleString('es') : '—';
+  document.getElementById('calc-er-fb').textContent = fbER!==null ? fbER+'%' : '—';
+  document.getElementById('er-fb').textContent = fbER!==null ? 'ER: '+fbER+'%' : 'ER: —%';
+
+  document.getElementById('kpi-seguidores').textContent = (liSeg+igSeg+fbSeg)>0 ? (liSeg+igSeg+fbSeg).toLocaleString('es') : '—';
+  document.getElementById('kpi-alcance').textContent = (liAlc+igAlc+fbAlc)>0 ? fmtN(liAlc+igAlc+fbAlc) : '—';
+  document.getElementById('kpi-impresiones').textContent = (liImp+igImp+fbImp)>0 ? fmtN(liImp+igImp+fbImp) : '—';
+  document.getElementById('kpi-interacciones').textContent = (liInt+igInt+fbInt)>0 ? (liInt+igInt+fbInt).toLocaleString('es') : '—';
+  document.getElementById('kpi-posts').textContent = (liPosts+igPosts+fbPosts)>0 ? (liPosts+igPosts+fbPosts).toString() : '—';
+
+  barChart.data.datasets[0].data=[liSeg,liAlc,liImp,liInt];
+  barChart.data.datasets[1].data=[igSeg,igAlc,igImp,igInt];
+  barChart.data.datasets[2].data=[fbSeg,fbAlc,fbImp,fbInt];
+  barChart.update('none');
+
+  const anyInt=liInt+igInt+fbInt>0;
+  doughnutChart.data.datasets[0].data = anyInt ? [Math.max(liInt,0.001),Math.max(igInt,0.001),Math.max(fbInt,0.001)] : [1,1,1];
+  doughnutChart.update('none');
+}
+
+// ===== EVOLUTION =====
+let evoLineChart;
+let evoData = JSON.parse(localStorage.getItem('fpc_evo_data') || '[]');
+
+function initEvoChart() {
+  const ctx = document.getElementById('evoLineChart').getContext('2d');
+  evoLineChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: [],
+      datasets: [
+        { label: 'LinkedIn', data: [], borderColor: '#0A66C2', backgroundColor: 'rgba(10,102,194,0.08)', borderWidth: 2.5, pointRadius: 5, pointBackgroundColor: '#0A66C2', tension: 0.3, fill: true },
+        { label: 'Instagram', data: [], borderColor: '#C13584', backgroundColor: 'rgba(193,53,132,0.08)', borderWidth: 2.5, pointRadius: 5, pointBackgroundColor: '#C13584', tension: 0.3, fill: true },
+        { label: 'Facebook', data: [], borderColor: '#1877F2', backgroundColor: 'rgba(24,119,242,0.08)', borderWidth: 2.5, pointRadius: 5, pointBackgroundColor: '#1877F2', tension: 0.3, fill: true }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 11 }, boxWidth: 12, padding: 14 } },
+        tooltip: { callbacks: { label: ctx => ' ' + ctx.dataset.label + ': ' + ctx.parsed.y.toLocaleString() + ' seguidores' } }
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+        y: { grid: { color: '#F0F4F8' }, ticks: { font: { size: 11 }, callback: v => v >= 1000 ? (v/1000).toFixed(1)+'k' : v }, beginAtZero: true }
+      }
+    }
+  });
+  renderEvoTable();
+  updateEvoChart();
+}
+
+function saveCurrentMonth() {
+  const periodo = document.getElementById('periodoSelect').value;
+  const li = val('li-seguidores');
+  const ig = val('ig-seguidores');
+  const fb = val('fb-seguidores');
+  if (li === 0 && ig === 0 && fb === 0) {
+    alert('Ingresa al menos los seguidores del mes actual antes de guardar.');
+    return;
+  }
+  // Replace if same month exists
+  const idx = evoData.findIndex(d => d.mes === periodo);
+  const entry = { mes: periodo, li, ig, fb };
+  if (idx >= 0) { evoData[idx] = entry; }
+  else { evoData.push(entry); }
+  // Sort by predefined month order
+  const order = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  evoData.sort((a, b) => {
+    const [aN, aY] = a.mes.split(' '); const [bN, bY] = b.mes.split(' ');
+    if (aY !== bY) return parseInt(aY) - parseInt(bY);
+    return order.indexOf(aN) - order.indexOf(bN);
+  });
+  localStorage.setItem('fpc_evo_data', JSON.stringify(evoData));
+  renderEvoTable();
+  updateEvoChart();
+  const btn = document.getElementById('btnSave');
+  btn.textContent = '✅ Guardado'; btn.classList.add('saved');
+  setTimeout(() => { btn.textContent = '💾 Guardar mes actual'; btn.classList.remove('saved'); }, 2000);
+}
+
+function renderEvoTable() {
+  const tbody = document.getElementById('evoTableBody');
+  const periodo = document.getElementById('periodoSelect').value;
+  if (evoData.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:16px;font-size:12px;">Guarda el primer mes para comenzar el historial →</td></tr>';
+    return;
+  }
+  tbody.innerHTML = evoData.map(d => {
+    const isCurrent = d.mes === periodo;
+    const tag = isCurrent ? '<span class="tag-current">Actual</span>' : '';
+    const rowClass = isCurrent ? ' class="current-row"' : '';
+    const liDelta = calcDelta(d, 'li'); const igDelta = calcDelta(d, 'ig'); const fbDelta = calcDelta(d, 'fb');
+    return \`<tr\${rowClass}>
+      <td class="month-cell">\${d.mes}\${tag}</td>
+      <td class="num-cell li">\${d.li.toLocaleString('es')}\${liDelta}</td>
+      <td class="num-cell ig">\${d.ig.toLocaleString('es')}\${igDelta}</td>
+      <td class="num-cell fb">\${d.fb.toLocaleString('es')}\${fbDelta}</td>
+    </tr>\`;
+  }).join('');
+}
+
+function calcDelta(entry, platform) {
+  const idx = evoData.indexOf(entry);
+  if (idx === 0) return '';
+  const prev = evoData[idx - 1][platform];
+  const curr = entry[platform];
+  const diff = curr - prev;
+  if (diff === 0) return '';
+  const color = diff > 0 ? '#00875A' : '#D32F2F';
+  const arrow = diff > 0 ? '▲' : '▼';
+  return \` <span style="font-size:10px;color:\${color};font-weight:700;">\${arrow}\${Math.abs(diff)}</span>\`;
+}
+
+function updateEvoChart() {
+  if (!evoLineChart) return;
+  evoLineChart.data.labels = evoData.map(d => d.mes.replace(' 20', "'"));
+  evoLineChart.data.datasets[0].data = evoData.map(d => d.li);
+  evoLineChart.data.datasets[1].data = evoData.map(d => d.ig);
+  evoLineChart.data.datasets[2].data = evoData.map(d => d.fb);
+  evoLineChart.update();
+}
+
+function updatePeriodo() { document.getElementById('footer-periodo').textContent=document.getElementById('periodoSelect').value; renderPosts(); }
+
+// ===== BEST POSTS =====
+let postsData = JSON.parse(localStorage.getItem('fpc_posts_data') || '{}');
+
+function getCurrentPeriod() { return document.getElementById('periodoSelect').value; }
+
+function openPostModal() {
+  document.getElementById('m-desc').value=''; document.getElementById('m-reach').value='';
+  document.getElementById('m-likes').value=''; document.getElementById('m-comments').value=''; document.getElementById('m-saves').value='';
+  document.getElementById('postModal').classList.add('open');
+}
+function closePostModal() { document.getElementById('postModal').classList.remove('open'); }
+
+function savePost() {
+  const periodo = getCurrentPeriod();
+  const platform = document.getElementById('m-platform').value;
+  const desc = document.getElementById('m-desc').value.trim();
+  if (!desc) { alert('Describe la publicación.'); return; }
+  const post = {
+    id: Date.now(),
+    desc,
+    type: document.getElementById('m-type').value,
+    reach: parseInt(document.getElementById('m-reach').value)||0,
+    likes: parseInt(document.getElementById('m-likes').value)||0,
+    comments: parseInt(document.getElementById('m-comments').value)||0,
+    saves: parseInt(document.getElementById('m-saves').value)||0,
+  };
+  if (!postsData[periodo]) postsData[periodo] = { li:[], ig:[], fb:[] };
+  postsData[periodo][platform].push(post);
+  localStorage.setItem('fpc_posts_data', JSON.stringify(postsData));
+  renderPosts();
+  closePostModal();
+}
+
+function deletePost(periodo, platform, id) {
+  if (!postsData[periodo] || !postsData[periodo][platform]) return;
+  postsData[periodo][platform] = postsData[periodo][platform].filter(p => p.id !== id);
+  localStorage.setItem('fpc_posts_data', JSON.stringify(postsData));
+  renderPosts();
+}
+
+function renderPosts() {
+  const periodo = getCurrentPeriod();
+  const platforms = ['li','ig','fb'];
+  platforms.forEach(pl => {
+    const container = document.getElementById('posts-' + pl);
+    const posts = postsData[periodo]?.[pl] || [];
+    if (posts.length === 0) {
+      container.innerHTML = '<div class="post-item-empty">Sin publicaciones registradas</div>';
+      return;
+    }
+    container.innerHTML = posts.map(p => `
+      <div class="post-item">
+        <button class="post-delete" onclick="deletePost('${periodo}','${pl}',${p.id})" title="Eliminar">✕</button>
+        <div class="post-desc">${p.desc}</div>
+        <div class="post-stats">
+          <span class="post-stat type">${p.type}</span>
+          ${p.reach>0?`<span class="post-stat reach">👁 ${p.reach.toLocaleString('es')}</span>`:''}
+          ${p.likes>0?`<span class="post-stat likes">❤️ ${p.likes.toLocaleString('es')}</span>`:''}
+          ${p.comments>0?`<span class="post-stat comments">💬 ${p.comments.toLocaleString('es')}</span>`:''}
+          ${p.saves>0?`<span class="post-stat saves">🔖 ${p.saves.toLocaleString('es')}</span>`:''}
+        </div>
+      </div>`).join('');
+  });
+}
+
+document.getElementById('postModal').addEventListener('click', function(e) {
+  if (e.target === this) closePostModal();
+});
+
+initCharts();
+initEvoChart();
+renderPosts();
+</script>
+
+
+</body></html>
